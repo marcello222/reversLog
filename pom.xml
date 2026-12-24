@@ -12,11 +12,12 @@
 	<groupId>com.fiap.reverse.log</groupId>
 	<artifactId>reverseLog</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>course</name>
-	<description>Course Spring Boot</description>
+	<name>reverseLog</name>
+	<description>API de logistica reversa (Pos Tech FIAP, fase 1)</description>
 
 	<properties>
 		<java.version>11</java.version>
+		<junit-jupiter.version>5.5.2</junit-jupiter.version>
 	</properties>
 
 	<dependencies>
@@ -56,7 +57,7 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>RELEASE</version>
+            <version>${junit-jupiter.version}</version>
             <scope>test</scope>
         </dependency>
 

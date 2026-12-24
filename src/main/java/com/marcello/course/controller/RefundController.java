@@ -30,7 +30,7 @@ public class RefundController {
     }
 
     @PostMapping
-    public ResponseEntity<List<Refund>> saveAll(List<Refund> order) {
+    public ResponseEntity<List<Refund>> saveAll(@RequestBody List<Refund> order) {
         List<Refund> saveList = refundService.saveAll(order);
         return ResponseEntity.ok(saveList);
     }

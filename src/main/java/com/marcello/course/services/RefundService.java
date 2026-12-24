@@ -2,6 +2,7 @@ package com.marcello.course.services;
 
 import com.marcello.course.entities.Refund;
 import com.marcello.course.repositories.RefundRepository;
+import com.marcello.course.services.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +24,7 @@ public class RefundService {
 
 	public Refund findById(Long id) {
 		Optional<Refund> obj = refundRepository.findById(id);
-		return obj.get();
+		return obj.orElseThrow(() -> new ResourceNotFoundException(id));
 	}
 
 	public List<Refund> saveAll(List<Refund> order) {

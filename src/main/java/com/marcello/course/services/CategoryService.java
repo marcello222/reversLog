@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.marcello.course.entities.Category;
 import com.marcello.course.repositories.CategoryRepository;
+import com.marcello.course.services.exceptions.ResourceNotFoundException;
 
 @Service
 public class CategoryService {
@@ -24,7 +25,7 @@ public class CategoryService {
 	
 	public Category findById(Long id) {
 		Optional<Category> obj = repository.findById(id);
-		return obj.get();
+		return obj.orElseThrow(() -> new ResourceNotFoundException(id));
 	}
 
 }

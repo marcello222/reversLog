@@ -29,7 +29,7 @@ public class OrderController {
 	}
 
 	@PostMapping
-	public ResponseEntity<List<Order>> saveAll(List<Order> order) {
+	public ResponseEntity<List<Order>> saveAll(@RequestBody List<Order> order) {
 		List<Order> saveList = orderService.saveAll(order);
 		return ResponseEntity.ok(saveList);
 	}
