@@ -7,34 +7,41 @@
 [![SpringBoot](https://img.shields.io/badge/framework-SpringBoot-brightgreen)](https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle)
 </div>
 
+# ReverseLog
+
+API de logística reversa: cuida de pedidos, garantia e reembolso na devolução de produtos. Trabalho em grupo da fase 1 da Pós Tech FIAP.
+
+**Stack:** Java 11, Spring Boot 2.1, Spring Data JPA, PostgreSQL, H2 nos testes.
+
 # TRABALHO DE CONCLUSÃO - FASE 1 - PRIMEIROS PASSOS COM SPRING
 
 ## A) Software
 
-Para executar o projeto , siga os passos abaixo:
-1.  **Download do projeto no GitHub:**  Primeiro, faça o download do projeto a partir do repositório no GitHub. Você pode clonar o repositório usando o seguinte comando:
+**Pré-requisitos:** Java 11 e PostgreSQL com um banco chamado `springboot_course`.
 
-    ```shell
-    $ git clone https://github.com/marcello222/reversLog.git
-    ```
-4.  **Pré-requisitos:**  Antes de executar o projeto, certifique-se de ter instalado os seguintes componentes:
-    ```shell  
-    -   Maven (versão 3.x)
-    -   Java 11
-    -   PostgreSQL (versão 16.x)
-     ```
-5.  **No diretório do projeto:**  Navegue até o diretório onde você clonou o projeto:
-    ```shell
-    cd reversLog
-    ```
-6.  **Compilando e empacotando com o Maven:**  Execute o seguinte comando para compilar o projeto e gerar o arquivo JAR:
-    ```shell
-    mvn clean package
-    ```
-8.  **Executando a aplicação:**  Agora, inicie a aplicação com o seguinte comando:
-    ```shell
-    java -jar target/reversLog-1.0-SNAPSHOT.jar
-    ```
+```shell
+git clone https://github.com/marcello222/reversLog.git
+cd reversLog
+export DB_USER=postgres
+export DB_PASSWORD=sua-senha
+sh mvnw clean package
+java -jar target/reverseLog-0.0.1-SNAPSHOT.jar
+```
+
+A API sobe em `http://localhost:8080` com dados de exemplo. O perfil `dev` recria as tabelas a cada início, então use um banco só para este projeto.
+
+| Método | Rota | O que faz |
+|---|---|---|
+| GET, POST | `/users` | Lista ou cria clientes |
+| GET, PUT, DELETE | `/users/{id}` | Busca, atualiza ou remove um cliente |
+| GET, POST | `/orders` | Lista ou cria pedidos (o POST recebe uma lista) |
+| GET, POST | `/reversal` | Lista ou cria reembolsos (o POST recebe uma lista) |
+| GET | `/products`, `/categories` | Lista produtos ou categorias |
+
+As rotas de pedidos, reembolsos, produtos e categorias também aceitam `/{id}` para buscar um item. Um id que não existe devolve 404.
+
+Para rodar os testes, que usam H2 em memória: `sh mvnw test`.
+
 ## B) Documentação
 
 ### 1. Resumo
